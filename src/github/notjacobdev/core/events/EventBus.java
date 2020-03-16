@@ -5,8 +5,10 @@ import github.notjacobdev.core.annotations.RunOnStart;
 import github.notjacobdev.core.filesystem.DiscordConfig;
 import github.notjacobdev.core.filesystem.LinkedChannels;
 import github.notjacobdev.discord.main.DscMain;
+import github.notjacobdev.minecraft.main.McMain;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -24,21 +26,29 @@ public class EventBus {
     }
     @RunOnStart
     public void executeQueue() {
-        ScheduledThreadPoolExecutor thread = new ScheduledThreadPoolExecutor(10);
-        thread.schedule(() -> {
-            Map.Entry<EventType, String> e = queue.entrySet().iterator().next();
-            if (e.getKey() == EventType.D2M) {
-                for (Player p : Bukkit.getOnlinePlayers()) {
-                    p.sendMessage(e.getValue());
-                }
-            } else if (e.getKey() == EventType.M2D) {
-                if (Constants.DISCORD_CONFIG.getConfig().getString("default_msg_channel").equals("__none")) {
-                    DscMain.getBot().getTextChannelById(LinkedChannels.getInstance().getChannelUids().get(0)).sendMessage(e.getValue());
-                } else {
-                    DscMain.getBot().getTextChannelById(Objects.requireNonNull(Constants.DISCORD_CONFIG.getConfig().getString("default_msg_channel"))).sendMessage(e.getValue());
+        new BukkitRunnable() {
+            @Override
+            public void run() {
+                if (queue.entrySet().iterator().hasNext()) {
+                    Map.Entry<EventType, String> e = queue.entrySet().iterator().next();
+                    if (e.getKey() == EventType.D2M && Bukkit.getOnlinePlayers().size() > 0) {
+                        for (Player p : Bukkit.getOnlinePlayers()) {
+                            p.sendMessage(e.getValue());
+                        }
+                        queue.entrySet().remove(e);
+
+                    } else if (e.getKey() == EventType.M2D) {
+                        if (Constants.DISCORD_CONFIG.getConfig().getString("default_msg_channel").equals("__none")) {
+                            DscMain.getBot().getTextChannelById(Constants.LINKED_CHANNELS.getChannelUids().get(0).split("&")[0].split(":")[1]).sendMessage(e.getValue()).complete();
+                            queue.entrySet().remove(e);
+                        } else {
+                            DscMain.getBot().getTextChannelById(Objects.requireNonNull(Constants.DISCORD_CONFIG.getConfig().getString("default_msg_channel"))).sendMessage(e.getValue()).complete();
+                            queue.entrySet().remove(e);
+                        }
+                    }
                 }
             }
-        }, 1L, TimeUnit.MILLISECONDS);
+        }.runTaskTimer(McMain.getPlugin(), 0L, 5L);
     }
 
 }

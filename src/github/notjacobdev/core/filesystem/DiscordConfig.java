@@ -5,6 +5,7 @@ import github.notjacobdev.core.util.FileUtil;
 import org.bukkit.configuration.file.YamlConfiguration;
 
 import java.io.File;
+import java.io.IOException;
 
 public class DiscordConfig {
     File file = new File(Constants.BASE_DIR_PATH + "discord/discord_config.yml");
@@ -16,7 +17,23 @@ public class DiscordConfig {
         yml = YamlConfiguration.loadConfiguration(file);
     }
     public void setup() {
-        FileUtil.set(yml, "default_msg_channel", "__none");
+        if (!file.exists()) {
+            try {
+                file.createNewFile();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+        yml = YamlConfiguration.loadConfiguration(file);
+        yml.set("default_msg_channel", "__none");
+
+
+        FileUtil.set(yml, "use_debug_logging", false);
+        try {
+            yml.save(file);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
 

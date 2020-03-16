@@ -3,7 +3,9 @@ package github.notjacobdev.core.types;
 import github.notjacobdev.core.Constants;
 import github.notjacobdev.core.filesystem.UserSerializer;
 import github.notjacobdev.core.util.FileUtil;
+import github.notjacobdev.discord.main.DscMain;
 import net.dv8tion.jda.api.entities.Member;
+import net.dv8tion.jda.api.entities.User;
 import org.bukkit.configuration.file.YamlConfiguration;
 
 import java.io.File;
@@ -29,5 +31,11 @@ public class UserUnloaded {
     }
     public boolean hasDiscordVerif() {
         return config.isSet("discord.verif");
+    }
+    public boolean discordIsLinked() {
+        return config.isSet("discord.userid");
+    }
+    public User getLinkedDiscord() {
+        return DscMain.getBot().getUserById(config.getString("discord.userid").split("&")[0]);
     }
 }

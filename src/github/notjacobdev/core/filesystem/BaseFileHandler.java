@@ -13,9 +13,10 @@ public class BaseFileHandler extends Handler {
         files.add(new File(Constants.BASE_DIR_PATH + "discord/"));
         files.add(new File(Constants.BASE_DIR_PATH + "minecraft/"));
         files.add(new File(Constants.BASE_DIR_PATH + "users/"));
-        files.parallelStream().forEach(f -> {
+        files.forEach(f -> {
             if (!f.exists()) {
-                    f.mkdir();
+                f.mkdir();
+                System.out.println(f.getAbsolutePath());
             }
         });
     }

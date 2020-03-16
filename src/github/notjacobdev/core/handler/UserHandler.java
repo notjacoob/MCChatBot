@@ -1,6 +1,7 @@
 package github.notjacobdev.core.handler;
 
 import github.notjacobdev.core.types.User;
+import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,6 +23,14 @@ public class UserHandler {
     public User getUserByMinecraftName(String name) {
         for (User u : users) {
             if (u.getPlayer().getName().equals(name)) {
+                return u;
+            }
+        }
+        return null;
+    }
+    public User getUserByPlayer(Player p) {
+        for (User u : users) {
+            if(u.getPlayer().equals(p)) {
                 return u;
             }
         }

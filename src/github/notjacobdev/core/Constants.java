@@ -7,13 +7,15 @@ import github.notjacobdev.core.annotations.RStartScanner;
 import github.notjacobdev.core.events.EventBus;
 import github.notjacobdev.core.filesystem.BaseFileHandler;
 import github.notjacobdev.core.filesystem.DiscordConfig;
+import github.notjacobdev.core.filesystem.LinkedChannels;
 import github.notjacobdev.core.filesystem.UserCacheFS;
+import github.notjacobdev.core.handler.CommandHandler;
 import github.notjacobdev.core.handler.UserHandler;
 import github.notjacobdev.discord.main.DscMain;
 
 public class Constants {
 
-    public static final String BASE_DIR_PATH = "plugins/MCChatBot/";
+    public static final String BASE_DIR_PATH = "MCChatBot/";
     public static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     public static final EventBus EVENT_BUS = new EventBus();
     public static final DscMain BOT_CONTROLLER = new DscMain();
@@ -23,5 +25,7 @@ public class Constants {
     public static final DiscordConfig DISCORD_CONFIG = new DiscordConfig();
     public static final UserHandler USER_HANDLER = new UserHandler();
     public static final UserCacheFS USER_CACHE = new UserCacheFS();
+    public static final LinkedChannels LINKED_CHANNELS = new LinkedChannels();
+    public static final CommandHandler COMMAND_HANDLER = new CommandHandler();
 
 }

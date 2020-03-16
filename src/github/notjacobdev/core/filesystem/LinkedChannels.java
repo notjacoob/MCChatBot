@@ -9,17 +9,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LinkedChannels {
-    private static LinkedChannels instance;
     private File file = new File(Constants.BASE_DIR_PATH + "discord/linked_channels_uid.json");
-    public static LinkedChannels getInstance() {
-        if (instance == null) {
-            instance = new LinkedChannels();
-        }
-        return instance;
-    }
     public void setup() {
         try {
             if (!file.exists()) {
+                file.createNewFile();
                 FileWriter w = new FileWriter(file);
                 BufferedWriter bw = new BufferedWriter(w);
                 bw.write("[]");
@@ -40,15 +34,27 @@ public class LinkedChannels {
         bw.write(new GsonBuilder().setPrettyPrinting().create().toJson(arr));
         bw.flush();
         bw.close();
+        reader.close();
     }
     public void remove(MessageChannel ch) throws IOException {
         InputStreamReader reader = new InputStreamReader(new FileInputStream(file));
         JsonElement json = new JsonParser().parse(reader);
         JsonArray arr = json.getAsJsonArray();
+        JsonArray arr2 = duplicate(arr);
         for (JsonElement el : arr) {
             if (el.getAsString().split("&")[0].split(":")[1].equals(ch.getId())) {
-                arr.remove(el);
+                arr2.remove(el);
             }
+        }
+        try {
+            FileWriter w = new FileWriter(file);
+            BufferedWriter bw = new BufferedWriter(w);
+            bw.write(Constants.GSON.toJson(arr2));
+            bw.flush();
+            bw.close();
+            reader.close();
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
     public List<String> getChannelUids() {
@@ -60,11 +66,19 @@ public class LinkedChannels {
             for (JsonElement el : arr) {
                 temp.add(el.getAsString());
             }
+            reader.close();
             return temp;
         } catch (IOException e) {
             e.printStackTrace();
             return null;
         }
+    }
+    private JsonArray duplicate(JsonArray toDupe) {
+        JsonArray arr = new JsonArray();
+        for (JsonElement el : toDupe) {
+            arr.add(el);
+        }
+        return arr;
     }
 
 }

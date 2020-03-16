@@ -6,4 +6,10 @@ public class ChatUtil {
     public static String cl(String msg) {
         return ChatColor.translateAlternateColorCodes('&', msg);
     }
+    public static String usage(String syntax) {
+        return cl("&cInvalid args! Usage: " + syntax);
+    }
+    public static String noperm() {
+        return cl("&cYou don't have permission to do that!");
+    }
 }

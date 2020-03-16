@@ -35,6 +35,9 @@ public class UserCacheFS {
             FileWriter w = new FileWriter(file);
             BufferedWriter bw = new BufferedWriter(w);
             bw.write(Constants.GSON.toJson(arr));
+            bw.flush();
+            bw.close();
+            reader.close();
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -48,6 +51,7 @@ public class UserCacheFS {
             for (JsonElement ee : arr) {
                 users.add(ee.getAsString());
             }
+            reader.close();
         } catch (IOException e) {
             e.printStackTrace();
         }

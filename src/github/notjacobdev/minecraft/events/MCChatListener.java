@@ -1,12 +1,10 @@
 package github.notjacobdev.minecraft.events;
 
 import github.notjacobdev.core.Constants;
-import github.notjacobdev.core.annotations.NewInstanceOnStart;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 
-@NewInstanceOnStart
 public class MCChatListener extends MListenerHandler implements Listener {
 
     public MCChatListener() {
@@ -16,6 +14,7 @@ public class MCChatListener extends MListenerHandler implements Listener {
     @EventHandler
     public void on(AsyncPlayerChatEvent e) {
         Constants.EVENT_BUS.queueToDiscord("[MINECRAFT] " + e.getPlayer().getDisplayName() + ": " + e.getMessage());
+        System.out.println("Recieved ingame chat message from " + e.getPlayer().getName() + "[" + e.getPlayer().getUniqueId() + "]. Queueing to event bus!");
     }
 
 }

@@ -1,0 +1,5 @@
+name: MCChatBot
+version: 1.0
+author: notjacob
+api-version: 1.13
+main: github.notjacobdev.minecraft.main.McMain
