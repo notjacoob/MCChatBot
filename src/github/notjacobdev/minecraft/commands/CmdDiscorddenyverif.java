@@ -20,6 +20,7 @@ public class CmdDiscorddenyverif extends MinecraftCommand {
             if (args.length == 0) {
                 if (u.hasDiscordVerif()) {
                     u.denyDiscordVerif();
+                    u.getPlayer().sendMessage(ChatUtil.cl("&Denied discord verification."));
                 } else {
                     u.getPlayer().sendMessage(ChatUtil.cl("&cNo discord verification requests"));
                 }

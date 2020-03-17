@@ -37,16 +37,16 @@ public class LinkedChannels {
         reader.close();
     }
     public void remove(MessageChannel ch) throws IOException {
-        InputStreamReader reader = new InputStreamReader(new FileInputStream(file));
-        JsonElement json = new JsonParser().parse(reader);
-        JsonArray arr = json.getAsJsonArray();
-        JsonArray arr2 = duplicate(arr);
-        for (JsonElement el : arr) {
-            if (el.getAsString().split("&")[0].split(":")[1].equals(ch.getId())) {
-                arr2.remove(el);
-            }
-        }
         try {
+            InputStreamReader reader = new InputStreamReader(new FileInputStream(file));
+            JsonElement json = new JsonParser().parse(reader);
+            JsonArray arr = json.getAsJsonArray();
+            JsonArray arr2 = duplicate(arr);
+            for (JsonElement el : arr) {
+                if (el.getAsString().split("&")[0].split(":")[1].equals(ch.getId())) {
+                    arr2.remove(el);
+                }
+            }
             FileWriter w = new FileWriter(file);
             BufferedWriter bw = new BufferedWriter(w);
             bw.write(Constants.GSON.toJson(arr2));
@@ -56,6 +56,27 @@ public class LinkedChannels {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+    public void remove(String id) {
+        try {
+            InputStreamReader reader = new InputStreamReader(new FileInputStream(file));
+            JsonElement json = new JsonParser().parse(reader);
+            JsonArray arr = json.getAsJsonArray();
+            JsonArray arr2 = duplicate(arr);
+            for (JsonElement el : arr) {
+                if (el.getAsString().split("&")[0].split(":")[1].equals(id)) {
+                    arr2.remove(el);
+                }
+            }
+                FileWriter w = new FileWriter(file);
+                BufferedWriter bw = new BufferedWriter(w);
+                bw.write(Constants.GSON.toJson(arr2));
+                bw.flush();
+                bw.close();
+                reader.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
     }
     public List<String> getChannelUids() {
         List<String> temp = new ArrayList<>();

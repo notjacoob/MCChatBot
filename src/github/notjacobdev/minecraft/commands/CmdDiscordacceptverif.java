@@ -20,6 +20,7 @@ public class CmdDiscordacceptverif extends MinecraftCommand {
             if (args.length == 0) {
                 if (u.hasDiscordVerif()) {
                     u.acceptDiscordVerif();
+                    u.getPlayer().sendMessage(ChatUtil.cl("&6Accepted discord verification!"));
                 } else {
                     u.getPlayer().sendMessage(ChatUtil.cl("&cNo discord verification requests!"));
                 }

@@ -4,9 +4,11 @@ package github.notjacobdev.discord.main;
 import github.notjacobdev.core.Constants;
 import github.notjacobdev.core.Secret;
 import github.notjacobdev.core.filesystem.LinkedChannels;
+import github.notjacobdev.discord.events.ChannelDeleteListener;
 import github.notjacobdev.discord.events.CommandListener;
 import github.notjacobdev.discord.events.DebugListener;
 import github.notjacobdev.discord.events.MessageListener;
+import github.notjacobdev.discord.util.Assurance;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.JDABuilder;
 import net.dv8tion.jda.api.entities.Activity;
@@ -27,6 +29,8 @@ public class DscMain {
         new CommandListener();
         new MessageListener();
         new DebugListener();
+        new ChannelDeleteListener();
+        Assurance.assureChannels();
         System.out.println("Bot started! Token: " + bot.getToken());
     }
     public static JDA getBot() {

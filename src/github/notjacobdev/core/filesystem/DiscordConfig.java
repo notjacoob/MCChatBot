@@ -3,7 +3,6 @@ package github.notjacobdev.core.filesystem;
 import github.notjacobdev.core.Constants;
 import github.notjacobdev.core.util.FileUtil;
 import org.bukkit.configuration.file.YamlConfiguration;
-
 import java.io.File;
 import java.io.IOException;
 
@@ -25,10 +24,14 @@ public class DiscordConfig {
             }
         }
         yml = YamlConfiguration.loadConfiguration(file);
-        yml.set("default_msg_channel", "__none");
-
-
+        FileUtil.set(yml,"default_msg_channel", "__none");
         FileUtil.set(yml, "use_debug_logging", false);
+        FileUtil.set(yml, "prefix", "!");
+        FileUtil.set(yml, "notify_on_join.notify", false);
+        FileUtil.set(yml, "notify_on_join.channel", "__default");
+        save();
+    }
+    public void save() {
         try {
             yml.save(file);
         } catch (IOException e) {

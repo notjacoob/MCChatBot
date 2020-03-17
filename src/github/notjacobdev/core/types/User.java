@@ -5,6 +5,7 @@ import github.notjacobdev.core.filesystem.UserSerializer;
 import github.notjacobdev.core.util.FileUtil;
 import github.notjacobdev.discord.main.DscMain;
 import net.dv8tion.jda.api.entities.Member;
+import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 
@@ -13,6 +14,14 @@ import java.io.IOException;
 import java.util.Objects;
 
 public class User {
+
+    public static void revalidateAll() {
+        if (Bukkit.getOnlinePlayers().size() > 0) {
+            for (Player p : Bukkit.getOnlinePlayers()) {
+                new User(p);
+            }
+        }
+    }
 
     private final Player wrapped;
     private final YamlConfiguration yml;
@@ -40,6 +49,11 @@ public class User {
     }
     public void save() {
         FileUtil.set(yml, "mcname", wrapped.getName());
+        try {
+            yml.save(file);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
     public void addDiscordVerification(Member m) {
         FileUtil.set(yml, "discord.verif", UserSerializer.serialize(m));
@@ -48,7 +62,7 @@ public class User {
         if (yml.isSet("discord.verif")) {
             FileUtil.set(yml,"discord.userid", yml.getString("discord.verif"));
             yml.set("discord.verif", null);
-            DscMain.getBot().getUserById(yml.getString("discord.userid").split("&")[0]).openPrivateChannel().queue((ch)-> ch.sendMessage("[LINKUSER] Minecraft user " + wrapped.getName() + " accepted your discord verification request"));
+            DscMain.getBot().getUserById(yml.getString("discord.userid").split("&")[0]).openPrivateChannel().queue((ch)-> ch.sendMessage("[LINKUSER] Minecraft user " + wrapped.getName() + " accepted your discord verification request").queue());
             try {
                 yml.save(file);
             } catch (IOException e) {
@@ -57,7 +71,7 @@ public class User {
         }
     }
     public void denyDiscordVerif() {
-        DscMain.getBot().getUserById(yml.getString("discord.verif").split("&")[0]).openPrivateChannel().queue((ch) -> ch.sendMessage("[LINKUSER] Minecraft user " + wrapped.getName() + " denied your discord verification request"));
+        DscMain.getBot().getUserById(yml.getString("discord.verif").split("&")[0]).openPrivateChannel().queue((ch) -> ch.sendMessage("[LINKUSER] Minecraft user " + wrapped.getName() + " denied your discord verification request").queue());
         yml.set("discord.verif", null);
         try {
             yml.save(file);
