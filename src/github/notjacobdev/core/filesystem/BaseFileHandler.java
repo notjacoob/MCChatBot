@@ -16,7 +16,6 @@ public class BaseFileHandler extends Handler {
         files.forEach(f -> {
             if (!f.exists()) {
                 f.mkdir();
-                System.out.println(f.getAbsolutePath());
             }
         });
     }

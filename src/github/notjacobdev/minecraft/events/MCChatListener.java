@@ -15,7 +15,7 @@ public class MCChatListener extends MListenerHandler implements Listener {
     @EventHandler
     public void on(AsyncPlayerChatEvent e) {
         Constants.EVENT_BUS.queueToDiscord("[MINECRAFT] " + NameUtil.formatName(e.getPlayer()) + ": " + e.getMessage());
-        System.out.println("Recieved ingame chat message from " + e.getPlayer().getName() + "[" + e.getPlayer().getUniqueId() + "]. Queueing to event bus!");
+        Constants.LOGGER.info("Recieved ingame chat message from " + e.getPlayer().getName() + "[" + e.getPlayer().getUniqueId() + "]. Queueing to event bus!");
     }
 
 }

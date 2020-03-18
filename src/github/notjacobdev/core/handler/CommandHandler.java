@@ -30,7 +30,6 @@ public class CommandHandler {
         for (Class<? extends MinecraftCommand> c : extend) {
             try {
                 commands.add((MinecraftCommand) c.getDeclaredConstructors()[0].newInstance(null));
-                System.out.println("added command " + commands.get(commands.size() - 1).getName());
             } catch (InstantiationException | IllegalAccessException | InvocationTargetException e) {
                 e.printStackTrace();
             }
@@ -42,7 +41,6 @@ public class CommandHandler {
             CommandMap commandMap = (CommandMap) bukkitCommandMap.get(Bukkit.getServer());
             for (MinecraftCommand cmd : commands) {
                 commandMap.register("MCChatBot", cmd);
-                System.out.println("Registered command " + cmd.getName());
             }
         } catch (NoSuchFieldException | SecurityException | IllegalArgumentException | IllegalAccessException e) {
             e.printStackTrace();

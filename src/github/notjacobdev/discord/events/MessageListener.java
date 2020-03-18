@@ -20,7 +20,7 @@ public class MessageListener extends ListenerAdapter {
             if (Constants.LINKED_CHANNELS.getChannelUids().contains(ChannelSerializer.serialize(event.getChannel()))) {
                 if (!event.getAuthor().isBot()) {
                     Constants.EVENT_BUS.queueToMineccraft(ChatUtil.cl("&7[DISCORD] &b" + NameUtil.formatName(event.getMember()) + ": &f" + event.getMessage().getContentRaw()));
-                    System.out.println("Recieved message from channel " + event.getChannel().getName() + "[" + event.getChannel().getId() + "] by user " + event.getAuthor().getName() + "[" + event.getAuthor().getId() + "] and queued to the event bus!");
+                    Constants.LOGGER.info("Recieved message from channel " + event.getChannel().getName() + "[" + event.getChannel().getId() + "] by user " + event.getAuthor().getName() + "[" + event.getAuthor().getId() + "] and queued to the event bus!");
                 }
             }
         }

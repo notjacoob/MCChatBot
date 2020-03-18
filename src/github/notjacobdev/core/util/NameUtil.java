@@ -10,7 +10,6 @@ public class NameUtil {
 
     public static String formatName(Player p) {
         User u = Constants.USER_HANDLER.getUserByPlayer(p);
-        System.out.println(u.toString());
         if (u.getDiscordId() != null) {
             return p.getName() + "[" + u.getDiscordId().split("&")[1] + "]";
         } else {

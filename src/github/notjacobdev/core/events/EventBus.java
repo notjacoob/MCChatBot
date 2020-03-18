@@ -65,9 +65,9 @@ public class EventBus {
 
                 } else if (e.getKey() == EventType.M2D) {
                     if (Constants.DISCORD_CONFIG.getConfig().getString("default_msg_channel").equals("__none")) {
-                        DscMain.getBot().getTextChannelById(Constants.LINKED_CHANNELS.getChannelUids().get(0).split("&")[0].split(":")[1]).sendMessage(MessageChecker.check(e.getValue())).complete();
+                        DscMain.getBot().getTextChannelById(Constants.LINKED_CHANNELS.getChannelUids().get(0).split("&")[0].split(":")[1]).sendMessage(MessageChecker.check(e.getValue())).queue();
                     } else {
-                        DscMain.getBot().getTextChannelById(Objects.requireNonNull(Constants.DISCORD_CONFIG.getConfig().getString("default_msg_channel").split("&")[0].split(":")[1])).sendMessage(MessageChecker.check(e.getValue())).complete();
+                        DscMain.getBot().getTextChannelById(Objects.requireNonNull(Constants.DISCORD_CONFIG.getConfig().getString("default_msg_channel").split("&")[0].split(":")[1])).sendMessage(MessageChecker.check(e.getValue())).queue();
                     }
                     queue.entrySet().remove(e);
                 }

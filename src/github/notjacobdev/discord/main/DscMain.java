@@ -1,9 +1,9 @@
 package github.notjacobdev.discord.main;
 
 
+import com.sun.tools.internal.jxc.ap.Const;
 import github.notjacobdev.core.Constants;
 import github.notjacobdev.core.Secret;
-import github.notjacobdev.core.filesystem.LinkedChannels;
 import github.notjacobdev.discord.events.ChannelDeleteListener;
 import github.notjacobdev.discord.events.CommandListener;
 import github.notjacobdev.discord.events.DebugListener;
@@ -31,7 +31,7 @@ public class DscMain {
         new DebugListener();
         new ChannelDeleteListener();
         Assurance.assureChannels();
-        System.out.println("Bot started! Token: " + bot.getToken());
+        Constants.LOGGER.info("Discord bot setup and started!");
     }
     public static JDA getBot() {
         return bot;

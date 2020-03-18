@@ -12,6 +12,9 @@ import github.notjacobdev.core.filesystem.UserCacheFS;
 import github.notjacobdev.core.handler.CommandHandler;
 import github.notjacobdev.core.handler.UserHandler;
 import github.notjacobdev.discord.main.DscMain;
+import org.bukkit.Bukkit;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class Constants {
 
@@ -27,5 +30,6 @@ public class Constants {
     public static final UserCacheFS USER_CACHE = new UserCacheFS();
     public static final LinkedChannels LINKED_CHANNELS = new LinkedChannels();
     public static final CommandHandler COMMAND_HANDLER = new CommandHandler();
+    public static final Logger LOGGER = LoggerFactory.getLogger("MCChatBot");
 
 }
