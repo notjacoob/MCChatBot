@@ -1,9 +1,8 @@
 package github.notjacobdev.minecraft.events;
 
-import com.sun.tools.internal.jxc.ap.Const;
 import github.notjacobdev.core.Constants;
-import github.notjacobdev.core.annotations.NewInstanceOnStart;
 import github.notjacobdev.core.events.EventType;
+import github.notjacobdev.core.types.MessagePacket;
 import github.notjacobdev.core.types.User;
 import github.notjacobdev.core.util.NameUtil;
 import github.notjacobdev.discord.main.DscMain;
@@ -15,7 +14,6 @@ import org.bukkit.event.player.PlayerQuitEvent;
 
 import java.util.Objects;
 
-@NewInstanceOnStart
 public class JoinListener extends MListenerHandler implements Listener {
 
     public JoinListener() {
@@ -31,7 +29,7 @@ public class JoinListener extends MListenerHandler implements Listener {
         Constants.DISCORD_CONFIG.reload();
         if (Constants.DISCORD_CONFIG.getConfig().getBoolean("notify_on_join.notify")) {
             if (Constants.DISCORD_CONFIG.getConfig().getString("notify_on_join.channel").equals("__default")) {
-                Constants.EVENT_BUS.queue(EventType.M2D, NameUtil.formatName(e.getPlayer()) + " connected to the minecraft server!");
+                Constants.EVENT_BUS.queue(new MessagePacket(NameUtil.formatName(e.getPlayer()) + " connected to the minecraft server!", EventType.PLAYERJOIN));
             } else {
                 DscMain.getBot().getTextChannelById(Objects.requireNonNull(Constants.DISCORD_CONFIG.getConfig().getString("notify_on_join.channel"))).sendMessage(NameUtil.formatName(e.getPlayer()) + " connected to the minecraft server!").queue();
             }
@@ -41,7 +39,7 @@ public class JoinListener extends MListenerHandler implements Listener {
     public void on(PlayerQuitEvent e) {
         if (Constants.DISCORD_CONFIG.getConfig().getBoolean("notify_on_join.notify")) {
             if (Constants.DISCORD_CONFIG.getConfig().getString("notify_on_join.channel").equals("__default")) {
-                Constants.EVENT_BUS.queue(EventType.M2D, NameUtil.formatName(e.getPlayer()) + " disconnected from the minecraft server");
+                Constants.EVENT_BUS.queue(new MessagePacket(NameUtil.formatName(e.getPlayer()) + " disconnected from the minecraft server", EventType.PLAYERLEAVE));
             } else {
                 DscMain.getBot().getTextChannelById(Objects.requireNonNull(Constants.DISCORD_CONFIG.getConfig().getString("notify_on_join.channel"))).sendMessage(NameUtil.formatName(e.getPlayer()) + " disconnected from the minecraft server").queue();
             }

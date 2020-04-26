@@ -29,6 +29,7 @@ public class DiscordConfig {
         FileUtil.set(yml, "prefix", "!");
         FileUtil.set(yml, "notify_on_join.notify", false);
         FileUtil.set(yml, "notify_on_join.channel", "__default");
+        FileUtil.set(yml, "bot_token", "__unset");
         save();
     }
     public void save() {
