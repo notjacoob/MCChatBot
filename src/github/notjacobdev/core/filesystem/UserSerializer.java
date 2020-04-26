@@ -8,5 +8,4 @@ public class UserSerializer {
         return m.getId() + "&" + m.getUser().getAsTag();
     }
 
-
 }

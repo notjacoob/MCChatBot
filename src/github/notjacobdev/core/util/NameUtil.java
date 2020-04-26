@@ -11,7 +11,7 @@ public class NameUtil {
     public static String formatName(Player p) {
         User u = Constants.USER_HANDLER.getUserByPlayer(p);
         if (u.getDiscordId() != null) {
-            return p.getName() + "[" + u.getDiscordId().split("&")[1] + "]";
+            return " [" + u.getDiscordId().split("&")[1] + "] " + p.getName();
         } else {
             return p.getName();
         }
@@ -20,7 +20,7 @@ public class NameUtil {
     public static String formatName(Member m) {
         if (UserUnloaded.getByDiscordId(m.getId()) != null) {
             UserUnloaded u = UserUnloaded.getByDiscordId(m.getId());
-            return m.getUser().getAsTag() + "[" + u.getConfig().getString("mcname") + "]";
+            return " [" + u.getConfig().getString("mcname") + "] " + m.getUser().getAsTag();
         }
         return m.getUser().getAsTag();
     }

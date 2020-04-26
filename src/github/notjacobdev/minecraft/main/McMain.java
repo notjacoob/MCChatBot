@@ -1,8 +1,12 @@
 package github.notjacobdev.minecraft.main;
 
 import github.notjacobdev.core.Constants;
+import github.notjacobdev.core.events.EventType;
+import github.notjacobdev.core.types.MessagePacket;
 import github.notjacobdev.core.types.User;
 import github.notjacobdev.discord.main.DscMain;
+import github.notjacobdev.minecraft.events.AchievmentListener;
+import github.notjacobdev.minecraft.events.DeathListener;
 import github.notjacobdev.minecraft.events.JoinListener;
 import github.notjacobdev.minecraft.events.MCChatListener;
 import org.bukkit.event.HandlerList;
@@ -17,12 +21,13 @@ public class McMain extends JavaPlugin {
         main = this;
         new JoinListener();
         new MCChatListener();
+        new DeathListener();
         try {
             Constants.BOT_CONTROLLER.SetupBot();
-        } catch (LoginException | InterruptedException e) {
+        } catch (InterruptedException e) {
             e.printStackTrace();
         }
-        //Constants.R_START_SCANNER.scan();
+        Constants.WATCHDOG.start();
         Constants.EVENT_BUS.executeQueue();
         Constants.COMMAND_HANDLER.registerAll();
         User.revalidateAll();
@@ -31,12 +36,11 @@ public class McMain extends JavaPlugin {
         return main;
     }
     public void onDisable() {
-        Constants.EVENT_BUS.clearBus();
-        Constants.EVENT_BUS.stop();
+        Constants.EVENT_BUS.queue(new MessagePacket("Server stopped!", EventType.SERVERSTOP));
+        Constants.EVENT_BUS.finishAndStop();
         for (Object o : DscMain.getBot().getEventManager().getRegisteredListeners()) {
             DscMain.getBot().getEventManager().unregister(o);
         }
-        DscMain.getBot().shutdownNow();
         HandlerList.unregisterAll();
     }
 

@@ -13,7 +13,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.Objects;
 
-public class User {
+public class User extends UserUnloaded {
 
     public static void revalidateAll() {
         if (Bukkit.getOnlinePlayers().size() > 0) {
@@ -28,6 +28,7 @@ public class User {
     private String dscId;
     private final File file;
     public User(Player pl) {
+        super(new File(Constants.BASE_DIR_PATH + "users/" + pl.getUniqueId() + ".yml"));
         wrapped = pl;
         file = new File(Constants.BASE_DIR_PATH + "users/" + pl.getUniqueId() + ".yml");
         yml = YamlConfiguration.loadConfiguration(file);

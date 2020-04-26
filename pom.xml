@@ -69,5 +69,12 @@
             <artifactId>commons-collections4</artifactId>
             <version>4.1</version>
         </dependency>
+        <dependency>
+            <groupId>com.palmergames.bukkit</groupId>
+            <artifactId>TownyChat</artifactId>
+            <version>0.68</version>
+            <scope>system</scope>
+            <systemPath>${basedir}/TownyChat-0.68.jar</systemPath>
+        </dependency>
     </dependencies>
 </project>

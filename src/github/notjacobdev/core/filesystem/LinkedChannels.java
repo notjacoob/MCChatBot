@@ -101,5 +101,32 @@ public class LinkedChannels {
         }
         return arr;
     }
+    public boolean isValidUid(String uid) {
+        for (String s : getChannelUids()) {
+            String stripped = s.split("&")[0].split(":")[1];
+            if (stripped.equals(uid)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    public boolean isValidName(String name) {
+        for (String s : getChannelUids()) {
+            String stripped = s.split("&")[1].split(":")[1];
+            if (stripped.equals(name)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    public String idFromName(String name) {
+        for (String s : getChannelUids()) {
+            String stripped = s.split("&")[1].split(":")[1];
+            if (stripped.equals(name)) {
+                return s.split("&")[0].split(":")[1];
+            }
+        }
+        return null;
+    }
 
 }

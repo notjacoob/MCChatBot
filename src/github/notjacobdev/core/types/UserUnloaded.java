@@ -7,6 +7,7 @@ import github.notjacobdev.discord.main.DscMain;
 import net.dv8tion.jda.api.entities.Member;
 import net.dv8tion.jda.api.entities.User;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.yaml.snakeyaml.Yaml;
 
 import java.io.File;
 import java.io.IOException;
@@ -35,6 +36,10 @@ public class UserUnloaded {
         return null;
     }
     private final YamlConfiguration config;
+    protected UserUnloaded(File file) {
+        this.file = file;
+        this.config = YamlConfiguration.loadConfiguration(file);
+    }
     private UserUnloaded(YamlConfiguration config, File file) {
         this.config=config;
         this.file = file;

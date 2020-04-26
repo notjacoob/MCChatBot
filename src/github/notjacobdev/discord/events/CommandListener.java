@@ -1,10 +1,7 @@
 package github.notjacobdev.discord.events;
 
-import com.sun.tools.internal.jxc.ap.Const;
 import github.notjacobdev.core.Constants;
-import github.notjacobdev.core.annotations.NewInstanceOnStart;
 import github.notjacobdev.core.filesystem.ChannelSerializer;
-import github.notjacobdev.core.filesystem.LinkedChannels;
 import github.notjacobdev.core.types.UserUnloaded;
 import github.notjacobdev.discord.main.DscMain;
 import net.dv8tion.jda.api.Permission;
@@ -12,11 +9,12 @@ import net.dv8tion.jda.api.entities.ChannelType;
 import net.dv8tion.jda.api.entities.Message;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
 import net.dv8tion.jda.api.hooks.ListenerAdapter;
+import org.bukkit.Bukkit;
 
 import javax.annotation.Nonnull;
 import java.io.IOException;
+import java.util.concurrent.atomic.AtomicInteger;
 
-@NewInstanceOnStart
 public class CommandListener extends ListenerAdapter {
     public CommandListener() {
         DListenerHandler.getInstance().register(this);
@@ -31,14 +29,14 @@ public class CommandListener extends ListenerAdapter {
             if (!Constants.LINKED_CHANNELS.getChannelUids().contains(ChannelSerializer.serialize(event.getChannel())) && event.getChannelType() == ChannelType.TEXT) {
                 if (DscMain.getBot().getTextChannelById(event.getChannel().getId()).canTalk()) {
                     if (event.getMember().hasPermission(Permission.MESSAGE_MANAGE)) {
-                        event.getChannel().sendMessage("[LINK] Linked to channel [" + event.getChannel().getName() + "]. Will now send ingame message to this channel.").complete();
+                        event.getChannel().sendMessage("[LINK] Linked to channel [" + event.getChannel().getName() + "]. Will now send ingame message to this channel.").queue();
                         try {
                             Constants.LINKED_CHANNELS.add(event.getChannel());
                         } catch (IOException e) {
                             e.printStackTrace();
                         }
                     } else {
-                        event.getChannel().sendMessage("[LINK] You don't have permission to do that! This command requires the [MANAGE_MESSAGES] permission.").complete();
+                        event.getChannel().sendMessage("[LINK] You don't have permission to do that! This command requires the [MANAGE_MESSAGES] permission.").queue();
                     }
                 } else {
                     event.getAuthor().openPrivateChannel().queue((ch) -> ch.sendMessage("[GUILD:" + event.getGuild().getName() + "] [LINK] Cannot see/talk in channel [" + event.getChannel().getName() + "]! Please give the bot permission the talk in and see the channel and try again.").queue());
@@ -55,9 +53,9 @@ public class CommandListener extends ListenerAdapter {
                         sb.append("\n").append(DscMain.getBot().getTextChannelById(s.split(":")[1].split("&")[0]).getName()).append(" [").append(s).append("]");
                     }
                     sb.append("\nOn current guild: ").append(event.getGuild().getName());
-                    event.getChannel().sendMessage(sb.toString()).complete();
+                    event.getChannel().sendMessage(sb.toString()).queue();
                 } else {
-                    event.getChannel().sendMessage("[LISTLINKED] You dont have permission to do that! This command requires the [MANAGE_MESSAGES] permission.").complete();
+                    event.getChannel().sendMessage("[LISTLINKED] You dont have permission to do that! This command requires the [MANAGE_MESSAGES] permission.").queue();
                 }
             } else {
                 event.getAuthor().openPrivateChannel().queue((ch) -> ch.sendMessage("[GUILD:" + event.getGuild().getName() + "] [LISTLINKED] Cannot see/talk in channel [" + event.getChannel().getName() + "]! Please give the bot permission the talk in and see the channel and try again.").queue());
@@ -67,15 +65,15 @@ public class CommandListener extends ListenerAdapter {
                 if (Constants.USER_CACHE.contains(msg.getContentRaw().split(" ")[1])) {
                     if (!UserUnloaded.get(msg.getContentRaw().split(" ")[1]).hasDiscordVerif()) {
                         UserUnloaded.get(msg.getContentRaw().split(" ")[1]).setDiscordVerif(event.getMember());
-                        event.getChannel().sendMessage("[LINKUSER] Requested verification for IGN " + msg.getContentRaw().split(" ")[1] + "").complete();
+                        event.getChannel().sendMessage("[LINKUSER] Requested verification for IGN " + msg.getContentRaw().split(" ")[1] + "").queue();
                     } else {
-                        event.getChannel().sendMessage("[LINKUSER] Player " + msg.getContentRaw().split(" ")[1] + " already has an open discord verification request").complete();
+                        event.getChannel().sendMessage("[LINKUSER] Player " + msg.getContentRaw().split(" ")[1] + " already has an open discord verification request").queue();
                     }
                 } else {
-                    event.getChannel().sendMessage("[LINKUSER] Player " + msg.getContentRaw().split(" ")[1] + " is not in the user cache.").complete();
+                    event.getChannel().sendMessage("[LINKUSER] Player " + msg.getContentRaw().split(" ")[1] + " is not in the user cache.").queue();
                 }
             } else {
-                event.getChannel().sendMessage("[LINKUSER] Argument format: !linkuser (minecraft IGN)").complete();
+                event.getChannel().sendMessage("[LINKUSER] Argument format: !linkuser (minecraft IGN)").queue();
             }
         } else if (msg.getContentRaw().equals(prefix + "unlink")) {
             if (Constants.LINKED_CHANNELS.getChannelUids().contains(ChannelSerializer.serialize(event.getChannel()))) {
@@ -85,38 +83,38 @@ public class CommandListener extends ListenerAdapter {
                     } catch (IOException e) {
                         e.printStackTrace();
                     }
-                    event.getChannel().sendMessage("[UNLINK] Unlinked channel [" + ChannelSerializer.serialize(event.getChannel()) + "]").complete();
+                    event.getChannel().sendMessage("[UNLINK] Unlinked channel [" + ChannelSerializer.serialize(event.getChannel()) + "]").queue();
                 } else {
-                    event.getChannel().sendMessage("[UNLINK] You dont have permission to do that! This command requires the [MANAGE_MESSAGES] permission.").complete();
+                    event.getChannel().sendMessage("[UNLINK] You dont have permission to do that! This command requires the [MANAGE_MESSAGES] permission.").queue();
                 }
             } else {
-                event.getChannel().sendMessage("[UNLINK] This channel is not linked!").complete();
+                event.getChannel().sendMessage("[UNLINK] This channel is not linked!").queue();
             }
         } else if (msg.getContentRaw().split(" ")[0].equals(prefix + "mcinfo") && msg.getContentRaw().split(" ")[0].length() > 1) {
             if (UserUnloaded.get(msg.getContentRaw().split(" ")[1]) != null) {
                 UserUnloaded u = UserUnloaded.get(msg.getContentRaw().split(" ")[1]);
                 StringBuilder sb = new StringBuilder();
                 sb.append("[MCINFO] information for Minecraft user [").append(msg.getContentRaw().split(" ")[1]).append("]: DISCORD: ").append(u.discordIsLinked() ? u.getLinkedDiscord().getAsTag() : " not linked!");
-                event.getChannel().sendMessage(sb.toString()).complete();
+                event.getChannel().sendMessage(sb.toString()).queue();
             } else {
-                event.getChannel().sendMessage("[MCINFO] Cannot find a user in the cache for that IGN!").complete();
+                event.getChannel().sendMessage("[MCINFO] Cannot find a user in the cache for that IGN!").queue();
             }
         } else if (msg.getContentRaw().split(" ")[0].equals(prefix + "setprefix") && msg.getContentRaw().split(" ").length > 1) {
             if (event.getMember().hasPermission(Permission.MESSAGE_MANAGE)) {
                 Constants.DISCORD_CONFIG.getConfig().set("prefix", msg.getContentRaw().split(" ")[1]);
                 Constants.DISCORD_CONFIG.save();
                 Constants.DISCORD_CONFIG.reload();
-                event.getChannel().sendMessage("[SETPREFIX] Set bot prefix to " + msg.getContentRaw().split(" ")[1]).complete();
+                event.getChannel().sendMessage("[SETPREFIX] Set bot prefix to " + msg.getContentRaw().split(" ")[1]).queue();
             } else {
-                event.getChannel().sendMessage("[SETPREFIX] You dont have permission to do that! This command requires the [MANAGE_MESSAGES] permission.").complete();
+                event.getChannel().sendMessage("[SETPREFIX] You dont have permission to do that! This command requires the [MANAGE_MESSAGES] permission.").queue();
             }
         } else if (msg.getContentRaw().split(" ")[0].equals(prefix + "reloadconfig")) {
             if (event.getMember().hasPermission(Permission.MESSAGE_MANAGE)) {
                 Constants.DISCORD_CONFIG.reload();
                 prefix = Constants.DISCORD_CONFIG.getConfig().getString("prefix");
-                event.getChannel().sendMessage("[RELOAD] Reloaded config!").complete();
+                event.getChannel().sendMessage("[RELOAD] Reloaded config!").queue();
             } else {
-                event.getChannel().sendMessage("[SETPREFIX] You dont have permission to do that! This command requires the [MANAGE_MESSAGES] permission.").complete();
+                event.getChannel().sendMessage("[SETPREFIX] You dont have permission to do that! This command requires the [MANAGE_MESSAGES] permission.").queue();
             }
         } else if (msg.getContentRaw().equals(prefix + "setprimary")) {
             if (DscMain.getBot().getTextChannelById(event.getChannel().getId()).canTalk()) {
@@ -124,9 +122,9 @@ public class CommandListener extends ListenerAdapter {
                     Constants.DISCORD_CONFIG.getConfig().set("default_msg_channel", ChannelSerializer.serialize(event.getChannel()));
                     Constants.DISCORD_CONFIG.save();
                     Constants.DISCORD_CONFIG.reload();
-                    event.getChannel().sendMessage("[SETPRIMARY] Set primary message channel to [" + ChannelSerializer.serialize(event.getChannel()) + "]. Messages sent in minecraft will be sent to this channel.").complete();
+                    event.getChannel().sendMessage("[SETPRIMARY] Set primary message channel to [" + ChannelSerializer.serialize(event.getChannel()) + "]. Messages sent in minecraft will be sent to this channel.").queue();
                 } else {
-                    event.getChannel().sendMessage("[SETPRIMARY] You dont have permission to do that! This command requires the [MANAGE_MESSAGES] permission.").complete();
+                    event.getChannel().sendMessage("[SETPRIMARY] You dont have permission to do that! This command requires the [MANAGE_MESSAGES] permission.").queue();
                 }
             } else {
                 event.getAuthor().openPrivateChannel().queue((ch) -> ch.sendMessage("[SETPRIMARY] cannot see/talk in channel [\"" + event.getChannel().getName() + "\"]! Please give the bot permission to talk in and see the channel and try again.\"").queue());
@@ -143,14 +141,30 @@ public class CommandListener extends ListenerAdapter {
                         Constants.DISCORD_CONFIG.reload();
                         event.getChannel().sendMessage(
                                 msg.getContentRaw().split(" ")[1].equalsIgnoreCase("false") ? "[NOTIFYJOIN] Will no longer notify this channel when a user joins the server." : "[NOTIFYJOIN] Will now notify this channel when a user joins the server."
-                        ).complete();
+                        ).queue();
                     }
                 } else {
-                    event.getChannel().sendMessage("[NOTIFYJOIN] You dont have permission to do that! This command requires the [MANAGE_MESSAGES] permission.").complete();
+                    event.getChannel().sendMessage("[NOTIFYJOIN] You dont have permission to do that! This command requires the [MANAGE_MESSAGES] permission.").queue();
                 }
             } else {
-                event.getChannel().sendMessage("[NOTIFYJOIN] Argument format: notifyjoin (true/false)").complete();
+                event.getChannel().sendMessage("[NOTIFYJOIN] Argument format: notifyjoin (true/false)").queue();
+            }
+        } else if (msg.getContentRaw().split(" ")[0].equals(prefix + "listplayers")) {
+            if (Bukkit.getOnlinePlayers().size() > 0) {
+                StringBuilder sb = new StringBuilder();
+                sb.append("----------- Online Players ----------\n");
+                AtomicInteger done = new AtomicInteger(0);
+                Bukkit.getOnlinePlayers().forEach(p -> {
+                    if (done.get() <= 10 && Bukkit.getOnlinePlayers().size() >= done.get()) {
+                        sb.append(p.getName()).append("\n");
+                    }
+                    done.getAndIncrement();
+                });
+                event.getChannel().sendMessage(sb).queue();
+            } else {
+                event.getChannel().sendMessage("No one is online currently!").queue();
             }
         }
     }
+    
 }
