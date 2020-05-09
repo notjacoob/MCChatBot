@@ -14,7 +14,7 @@ import java.io.IOException;
 import java.util.Objects;
 
 public class UserUnloaded {
-    private File file;
+    private final File file;
     public static UserUnloaded get(String name) {
         for (File f : Objects.requireNonNull(new File(Constants.BASE_DIR_PATH + "users/").listFiles())) {
             YamlConfiguration yml = YamlConfiguration.loadConfiguration(f);

@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class UserCacheFS {
-    private File file = new File(Constants.BASE_DIR_PATH + "users.json");
+    private final File file = new File(Constants.BASE_DIR_PATH + "users.json");
 
     public void setup() {
         try {

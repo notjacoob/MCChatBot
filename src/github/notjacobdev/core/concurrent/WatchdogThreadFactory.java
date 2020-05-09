@@ -1,5 +1,6 @@
 package github.notjacobdev.core.concurrent;
 
+        import github.notjacobdev.core.Constants;
         import org.jetbrains.annotations.NotNull;
 
         import java.util.concurrent.ExecutorService;
@@ -21,7 +22,7 @@ public class WatchdogThreadFactory implements ThreadFactory {
     }
     public static ExecutorService getExecutor() {
         ExecutorService internal = Executors.newSingleThreadExecutor(new WatchdogThreadFactory());
-        internal.execute(() -> System.out.println("Watchdog thread created!"));
+        internal.execute(() -> Constants.LOGGER.info("Watchdog thread created!"));
         return internal;
     }
 }

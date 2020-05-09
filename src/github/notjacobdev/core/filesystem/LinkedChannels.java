@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LinkedChannels {
-    private File file = new File(Constants.BASE_DIR_PATH + "discord/linked_channels_uid.json");
+    private final File file = new File(Constants.BASE_DIR_PATH + "discord/linked_channels_uid.json");
     public void setup() {
         try {
             if (!file.exists()) {

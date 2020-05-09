@@ -13,7 +13,7 @@ import java.util.concurrent.Executors;
 
 public class BaseFileHandler extends Handler {
     private static final ExecutorService IO_EXEC = Executors.newSingleThreadExecutor();
-    private List<File> files = Collections.synchronizedList(new ArrayList<>());
+    private final List<File> files = Collections.synchronizedList(new ArrayList<>());
     public void setup() {
         IO_EXEC.execute(() -> {
             files.add(new File(Constants.BASE_DIR_PATH));

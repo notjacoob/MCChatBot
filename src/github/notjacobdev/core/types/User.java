@@ -43,9 +43,6 @@ public class User extends UserUnloaded {
             dscId = yml.getString("discord.userid");
         }
         Constants.USER_HANDLER.addUser(this);
-        if (!Constants.USER_CACHE.contains(pl.getName())) {
-            Constants.USER_CACHE.add(pl.getName());
-        }
         save();
     }
     public void save() {
@@ -97,5 +94,4 @@ public class User extends UserUnloaded {
             return null;
         }
     }
-
 }

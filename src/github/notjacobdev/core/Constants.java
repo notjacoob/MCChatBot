@@ -2,6 +2,7 @@ package github.notjacobdev.core;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import github.notjacobdev.core.concurrent.GlobalTimer;
 import github.notjacobdev.core.events.EventBus;
 import github.notjacobdev.core.events.EventBusWatchdog;
 import github.notjacobdev.core.filesystem.BaseFileHandler;
@@ -15,7 +16,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class Constants {
-
     public static final String BASE_DIR_PATH = "plugins/MCChatBot/";
     public static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     public static final EventBus EVENT_BUS = new EventBus();
@@ -28,6 +28,5 @@ public class Constants {
     public static final CommandHandler COMMAND_HANDLER = new CommandHandler();
     public static final Logger LOGGER = LoggerFactory.getLogger("MCChatBot");
     public static final EventBusWatchdog WATCHDOG = new EventBusWatchdog();
-
-
+    public static final GlobalTimer GLOBAL_TIMER = new GlobalTimer();
 }

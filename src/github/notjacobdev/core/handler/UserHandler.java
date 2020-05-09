@@ -8,7 +8,7 @@ import java.util.List;
 
 public class UserHandler {
 
-    private List<User> users = new ArrayList<>();
+    private final List<User> users = new ArrayList<>();
 
     public User getUserByDiscord(String dscId) {
         for (User u : users) {

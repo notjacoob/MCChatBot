@@ -2,6 +2,7 @@ package github.notjacobdev.core.events;
 
 import github.notjacobdev.core.Constants;
 import github.notjacobdev.core.concurrent.WatchdogThreadFactory;
+import github.notjacobdev.core.util.MapUtil;
 import github.notjacobdev.minecraft.main.McMain;
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -28,21 +29,13 @@ public class EventBusWatchdog {
     public void reportTime(long time) {
         times.add(time);
         if (task.get()) {
-            if (lastReport.get(EventBusError.BADTIME) == null) {
-                lastReport.put(EventBusError.BADTIME, System.currentTimeMillis());
-            } else {
-                lastReport.replace(EventBusError.BADTIME, System.currentTimeMillis());
-            }
+            MapUtil.replaceIf(lastReport, EventBusError.BADTIME, System.currentTimeMillis());
             abnormal_count.set(abnormal_count.get() + 1);
         }
         task.set(true);
     }
     public void reportError(Exception e) {
-        if (lastReport.get(EventBusError.GENERIC) == null) {
-            lastReport.put(EventBusError.GENERIC, System.currentTimeMillis());
-        } else {
-            lastReport.replace(EventBusError.GENERIC, System.currentTimeMillis());
-        }
+        MapUtil.replaceIf(lastReport, EventBusError.GENERIC, System.currentTimeMillis());
         error_count.set(error_count.get() + 1);
         error_list.add(e.getMessage());
     }
@@ -88,7 +81,7 @@ public class EventBusWatchdog {
                         Bukkit.getPluginManager().disablePlugin(McMain.getPlugin());
                     }
                 }
-                if (no_receive_count.get() > 30 && !clearedThis) {
+                if (no_receive_count.get() > 20 && !clearedThis) {
                     if (!alreadyCleared.get()) {
                         Constants.LOGGER.error("Event bus didnt report enough times! Clearing it...");
                         Constants.EVENT_BUS.clearBus(true);
@@ -123,11 +116,7 @@ public class EventBusWatchdog {
                 if (!task.get()) {
                     Constants.LOGGER.warn("Event bus didn't report for one cycle!");
                     no_receive_count.set(no_receive_count.get() + 1);
-                    if (lastReport.get(EventBusError.NORECEIVE) == null) {
-                        lastReport.put(EventBusError.NORECEIVE, System.currentTimeMillis());
-                    } else {
-                        lastReport.replace(EventBusError.NORECEIVE, System.currentTimeMillis());
-                    }
+                    MapUtil.replaceIf(lastReport, EventBusError.NORECEIVE, System.currentTimeMillis());
                 } else {
                     task.set(false);
                 }

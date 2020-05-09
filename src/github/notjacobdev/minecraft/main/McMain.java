@@ -37,7 +37,7 @@ public class McMain extends JavaPlugin {
     }
     public void onDisable() {
         Constants.EVENT_BUS.queue(new MessagePacket("Server stopped!", EventType.SERVERSTOP));
-        Constants.EVENT_BUS.finishAndStop();
+        Constants.EVENT_BUS.finishAndStop(true);
         for (Object o : DscMain.getBot().getEventManager().getRegisteredListeners()) {
             DscMain.getBot().getEventManager().unregister(o);
         }
