@@ -5,7 +5,7 @@ import java.util.concurrent.*;
 public class Async {
     private static final ThreadFactoryAdapter DEFAULT_FACTORY = new ThreadFactoryAdapter("MCChatBot_Worker-", true);
     private static final ExecutorService DEFAULT_EXECUTOR = Executors.newSingleThreadExecutor(DEFAULT_FACTORY);
-    private Runnable method;
+    private final Runnable method;
     private ExecutorService service = null;
     public Async(Runnable m) {
         method=m;

@@ -17,32 +17,43 @@ import java.util.Objects;
 public class EventBus {
     private boolean stop = false;
     private boolean locked = false;
-    private HashMap<EventType, String> queue = new HashMap<>();
+    private final HashMap<EventType, String> queue = new HashMap<>();
     public void queue(MessagePacket packet) {
-        queue.put(packet.type, packet.msg);
-    }
-    public void clearBus(){
-        queue.clear();
-    }
-    public void stop() {
-        r.cancel();
-    }
-    public void finishAndStop(){
-        locked = true;
-        boolean stopFinished = false;
-        while (queue.size() == 0 && !stopFinished) {
-            r.cancel();
-            stopFinished = true;
+        if (!locked) {
+            queue.put(packet.type, packet.msg);
         }
     }
-    public void stopFor(long ms) {
-        stop = true;
-        new BukkitRunnable() {
-            @Override
-            public void run() {
-                stop = false;
+    public void clearBus(boolean override){
+        if (!locked || !override) {
+            queue.clear();
+        }
+    }
+    public void stop(boolean override) {
+        if (!locked || !override) {
+            r.cancel();
+        }
+    }
+    public void finishAndStop(boolean override){
+        if (!locked || !override) {
+
+            locked = true;
+            boolean stopFinished = false;
+            while (queue.size() == 0 && !stopFinished) {
+                r.cancel();
+                stopFinished = true;
             }
-        }.runTaskLater(McMain.getPlugin(), ms);
+        }
+    }
+    public void stopFor(long ms, boolean override) {
+        if (!locked || !override) {
+            stop = true;
+            new BukkitRunnable() {
+                @Override
+                public void run() {
+                    stop = false;
+                }
+            }.runTaskLater(McMain.getPlugin(), ms);
+        }
     }
      BukkitRunnable r = new BukkitRunnable() {
         @Override

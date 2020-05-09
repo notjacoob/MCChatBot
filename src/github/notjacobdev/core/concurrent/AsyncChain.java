@@ -6,7 +6,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import java.util.ArrayDeque;
 
 public class AsyncChain {
-    private ArrayDeque<Async> queue = new ArrayDeque<>();
+    private final ArrayDeque<Async> queue = new ArrayDeque<>();
 
     public AsyncChain() {
         new BukkitRunnable() {

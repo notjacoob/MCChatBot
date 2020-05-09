@@ -42,7 +42,7 @@ public class CommandListener extends ListenerAdapter {
                     event.getAuthor().openPrivateChannel().queue((ch) -> ch.sendMessage("[GUILD:" + event.getGuild().getName() + "] [LINK] Cannot see/talk in channel [" + event.getChannel().getName() + "]! Please give the bot permission the talk in and see the channel and try again.").queue());
                 }
             } else {
-                event.getChannel().sendMessage("[LINK] Already linked to this channel!");
+                event.getChannel().sendMessage("[LINK] Already linked to this channel!").queue();
             }
         } else if (msg.getContentRaw().equals(prefix + "listlinked")) {
             if (DscMain.getBot().getTextChannelById(event.getChannel().getId()).canTalk()) {

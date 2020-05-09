@@ -29,12 +29,4 @@ public final class Assurance {
         return Constants.DISCORD_CONFIG.getConfig().isSet("bot_token");
     }
 
-    public static boolean hasTowny() {
-        try {
-            return Class.forName("com.palmergames.bukkit.TownyChat.Chat") != null;
-        } catch (Exception e) {
-            return false;
-        }
-    }
-
 }
